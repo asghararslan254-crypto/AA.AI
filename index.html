@@ -1,33 +1,138 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AA AI</title>
-  <style>
-    body {
-      background: #101827;
-      color: white;
-      font-family: Arial;
-      text-align: center;
-      padding: 30px 15px;
-    }
-    h1 { color: #72e0c1; }
-    .card {
-      background: #1c2b40;
-      padding: 20px;
-      margin: 12px;
-      border-radius: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AA AI - YouTube Automation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#121a30;text-align:center;border-bottom:1px solid #263453}
+header h1{color:#55d6ff;margin:0;font-size:30px}
+header p{color:#aab6cc}
+main{max-width:900px;margin:auto;padding:18px}
+h2{color:#55d6ff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#151f36;border:1px solid #293956;padding:17px;border-radius:12px;cursor:pointer}
+.card:hover,.card.active{border:2px solid #55d6ff;background:#1d2b49}
+.card h3{font-size:15px;margin:0 0 8px}
+.card p{font-size:12px;color:#aab6cc;margin:0}
+.panel{margin-top:22px;background:#151f36;padding:18px;border-radius:14px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 14px;background:#0b1020;color:white;border:1px solid #354666;border-radius:8px;font-size:15px}
+textarea{min-height:100px}
+button{padding:13px;background:#168cc9;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#0872aa}
+#output{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#8290a9}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <h1>AA AI</h1>
-  <h2>All-in-One AI Platform</h2>
-  <div class="card">💬 AI Chat</div>
-  <div class="card">🎨 AI Image</div>
-  <div class="card">🎬 AI Video</div>
-  <div class="card">✍️ AI Writing</div>
-  <p>Welcome to AA AI!</p>
+<header>
+<h1>AA AI</h1>
+<p>ALL-IN-ONE YOUTUBE AUTOMATION</p>
+</header>
+<main>
+<h2>🤖 Your AI Dashboard</h2>
+<p>Select one of your 11 automation tools.</p>
+<div class="grid" id="tools"></div>
+<div class="panel">
+<h2>🎬 Create Your Content</h2>
+<label>Video Topic</label>
+<input id="topic" placeholder="Enter your video topic">
+<label>Video Type</label>
+<select id="type">
+<option>YouTube Shorts</option>
+<option>Long Video</option>
+</select>
+<label>Language</label>
+<select id="language">
+<option>Roman Urdu</option>
+<option>Urdu</option>
+<option>English</option>
+</select>
+<label>Extra Instructions</label>
+<textarea id="extra" placeholder="Funny, suspense, cartoon, etc."></textarea>
+<button onclick="generate()">Generate AI Prompt</button>
+<button onclick="copyResult()">Copy Result</button>
+<div class="panel">
+<h2>📄 Your Result</h2>
+<div id="output">Your generated prompt will appear here.</div>
+</div>
+</div>
+</main>
+<footer>AA AI © 2026 | Powered by Arslan</footer>
+<script>
+const skills=[
+["Trend Research AI","Research trending topics and audience interests."],
+["Channel Strategy AI","Create a YouTube channel growth strategy."],
+["Video Idea Generator","Generate original video ideas and hooks."],
+["Script Writer AI","Write complete video scripts and dialogues."],
+["Storyboard Planner","Divide stories into scenes."],
+["AI Visual Creator","Create image and video generation prompts."],
+["Voiceover & Captions","Prepare narration and subtitles."],
+["Video Editing AI","Create a scene-by-scene editing plan."],
+["YouTube SEO AI","Generate titles, tags and descriptions."],
+["Upload Scheduler","Prepare publishing plans and checklists."],
+["Analytics Optimizer","Analyze performance data and suggest improvements."]
+];
+let selected=0;
+function showTools(){
+document.getElementById("tools").innerHTML=skills.map((s,i)=>
+`<div class="card ${i===selected?'active':''}" onclick="selectTool(${i})">
+<h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></div>`
+).join("");
+}
+function selectTool(i){
+selected=i;
+showTools();
+}
+function generate(){
+const topic=document.getElementById("topic").value.trim();
+const type=document.getElementById("type").value;
+const language=document.getElementById("language").value;
+const extra=document.getElementById("extra").value;
+if(!topic){
+alert("Please enter a video topic first!");
+return;
+}
+const result=`AA AI - ${skills[selected][0]}
+
+VIDEO TOPIC: ${topic}
+VIDEO TYPE: ${type}
+LANGUAGE: ${language}
+
+TASK:
+${skills[selected][1]}
+
+INSTRUCTIONS:
+${extra || "Make the content original, engaging and suitable for YouTube."}
+
+Create a detailed, well-organized result.
+Use original ideas.
+Avoid copyright infringement.
+Do not promise viral views.
+
+NOTE:
+This is an AI prompt draft. Connect an AI API to generate actual AI responses.`;
+document.getElementById("output").textContent=result;
+}
+function copyResult(){
+const result=document.getElementById("output").textContent;
+if(result==="Your generated prompt will appear here."){
+alert("Generate a prompt first!");
+return;
+}
+if(navigator.clipboard){
+navigator.clipboard.writeText(result)
+.then(()=>alert("Copied successfully!"))
+.catch(()=>alert("Please copy manually."));
+}else{
+alert("Please copy manually.");
+}
+}
+showTools();
+</script>
 </body>
 </html>
